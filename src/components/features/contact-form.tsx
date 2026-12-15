@@ -31,7 +31,7 @@ const DEFAULTS: ContactFormInput = {
   email: "",
   service: "",
   message: "",
-  consent: false,
+  consent: false as unknown as true,
   company: "",
 };
 
@@ -47,7 +47,7 @@ export function ContactForm({ copy, privacy, services, endpoint }: ContactFormPr
 
   async function onSubmit(values: ContactFormValues) {
     setStatus("idle");
-    const result = await submitForm("contact", values, endpoint);
+    const result = await submitForm({ kind: "contact", input: values }, endpoint);
     if (result.ok) {
       reset(DEFAULTS);
       setStatus("success");

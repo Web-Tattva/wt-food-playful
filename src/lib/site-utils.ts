@@ -4,7 +4,7 @@
  * Server-side helpers: this module imports the schemas (zod). Client components
  * should import from ./paths instead.
  */
-import type { Day, Site, UiStrings } from "./schema";
+import type { Day, HoursEntry, Site, UiStrings } from "./schema";
 import { DAYS } from "./schema";
 import { fillTemplate } from "./template";
 
@@ -24,9 +24,28 @@ export function whatsappHref(site: Site): string {
 }
 
 /** Google Maps directions URL (opens the app on mobile). */
-export function directionsHref(site: Site): string {
-  const { lat, lng } = site.contact.geo;
+export function directionsHref(siteOrGeo: Site | { lat: number; lng: number }): string {
+  const { lat, lng } = "contact" in siteOrGeo ? siteOrGeo.contact.geo : siteOrGeo;
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+}
+
+export function formatHours(
+  hours: HoursEntry[],
+  dayLabels: UiStrings["days"],
+): { days: string; time: string }[] {
+  return hours.map((entry) => {
+    const firstDay = entry.days[0];
+    const lastDay = entry.days[entry.days.length - 1];
+    const first = firstDay ? dayLabels[firstDay] : "";
+    const last = lastDay ? dayLabels[lastDay] : "";
+    const days =
+      entry.days.length === 1
+        ? first
+        : entry.days.length === 2
+          ? `${first}, ${last}`
+          : `${first} – ${last}`;
+    return { days, time: `${entry.opens} – ${entry.closes}` };
+  });
 }
 
 /** Keyless Google Maps embed URL for the click-to-load map. */

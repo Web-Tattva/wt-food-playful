@@ -2,81 +2,99 @@
   "url": "https://example.com",
   "locale": "en-IN",
   "business": {
-    "name": "Sample Business",
-    "legalName": "Sample Business Private Limited",
-    "tagline": "Reliable local service, done right.",
-    "description": "Sample Business is a trusted local service provider in Pune. We help families and businesses with friendly, on-time and fairly priced service.",
-    "category": "general",
-    "foundedYear": 2015,
+    "name": "Sugar & Crumb Bakehouse",
+    "legalName": "Sugar & Crumb Bakehouse Private Limited",
+    "tagline": "Warm ovens, butter-flaked mornings, and playful treats.",
+    "description": "Sugar & Crumb Bakehouse is a neighbourhood bakery and cafe in Indiranagar, Bengaluru, baking small-batch sourdough, cardamom croissants, eggless celebration cakes, and South Indian filter-coffee bakes every morning.",
+    "category": "bakery",
+    "foundedYear": 2019,
     "priceRange": "₹₹"
   },
   "contact": {
     "phone": "+91 98765 43210",
     "whatsapp": "919876543210",
-    "whatsappMessage": "Hi {name}, I found you on your website and would like to know more.",
+    "whatsappMessage": "Hi {name}! I'd like to place an order or ask about today's bakes.",
     "email": "hello@example.com",
     "address": {
-      "street": "Office 101, Sample Plaza, FC Road",
-      "locality": "Shivajinagar",
-      "city": "Pune",
-      "region": "Maharashtra",
-      "postalCode": "411005",
+      "street": "42, 12th Main Road, HAL 2nd Stage",
+      "locality": "Indiranagar",
+      "city": "Bengaluru",
+      "region": "Karnataka",
+      "postalCode": "560038",
       "country": "India",
       "countryCode": "IN"
     },
     "geo": {
-      "lat": 18.5308,
-      "lng": 73.8475
+      "lat": 12.9716,
+      "lng": 77.6412
     },
     "hours": [
-      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "09:30", "closes": "19:00" },
-      { "days": ["Sa"], "opens": "10:00", "closes": "16:00" }
+      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "21:30" },
+      { "days": ["Sa", "Su"], "opens": "08:00", "closes": "22:30" }
     ],
-    "hoursNote": "Closed on Sundays and public holidays."
+    "hoursNote": "Fresh sourdough loaves drop at 8:30 AM and 4:00 PM daily."
+  },
+  "deliveryPartners": {
+    "swiggy": {
+      "label": "Order on Swiggy",
+      "url": "https://www.swiggy.com/"
+    },
+    "zomato": {
+      "label": "Order on Zomato",
+      "url": "https://www.zomato.com/"
+    }
   },
   "social": [
-    { "platform": "facebook", "url": "https://www.facebook.com/", "label": "Facebook" },
     { "platform": "instagram", "url": "https://www.instagram.com/", "label": "Instagram" },
-    { "platform": "youtube", "url": "https://www.youtube.com/", "label": "YouTube" },
-    { "platform": "linkedin", "url": "https://www.linkedin.com/", "label": "LinkedIn" }
+    { "platform": "facebook", "url": "https://www.facebook.com/", "label": "Facebook" },
+    { "platform": "youtube", "url": "https://www.youtube.com/", "label": "YouTube" }
   ],
   "youtube": {
     "channelUrl": "https://www.youtube.com/",
     "featuredVideoId": "aqz-KE-bpKQ",
-    "featuredVideoTitle": "A short look at how we work"
+    "featuredVideoTitle": "Inside our Indiranagar morning bake"
   },
   "nav": {
     "main": [
       { "label": "Home", "href": "/" },
-      { "label": "About", "href": "/about" },
-      { "label": "Services", "href": "/services" },
-      { "label": "Gallery", "href": "/gallery" },
-      { "label": "FAQ", "href": "/faq" },
-      { "label": "Contact", "href": "/contact" }
+      { "label": "Menu", "href": "/menu" },
+      { "label": "Offers", "href": "/offers" },
+      { "label": "Reserve", "href": "/reserve" },
+      { "label": "Our Story", "href": "/story" },
+      { "label": "Locations", "href": "/locations" }
     ],
-    "cta": { "label": "Book a visit", "href": "/contact" }
+    "cta": { "label": "Order Now", "href": "/menu" }
   },
   "footer": {
-    "about": "Friendly, reliable local service in Pune since 2015. Call or WhatsApp us any working day.",
+    "about": "Small-batch bakes, eggless celebration cakes, and warm filter-coffee mornings in Bengaluru since 2019.",
     "columns": [
+      {
+        "title": "Bakehouse",
+        "links": [
+          { "label": "Full Menu", "href": "/menu" },
+          { "label": "Sweet Offers", "href": "/offers" },
+          { "label": "Reserve a Table", "href": "/reserve" },
+          { "label": "QR Menu (Print)", "href": "/qr-menu" }
+        ]
+      },
       {
         "title": "Explore",
         "links": [
-          { "label": "About us", "href": "/about" },
-          { "label": "Services", "href": "/services" },
+          { "label": "Our Story", "href": "/story" },
           { "label": "Gallery", "href": "/gallery" },
+          { "label": "Locations & Hours", "href": "/locations" },
           { "label": "FAQ", "href": "/faq" },
           { "label": "Contact", "href": "/contact" }
         ]
       }
     ],
-    "copyright": "© {year} {name}. All rights reserved."
+    "copyright": "© {year} {name}. Baked fresh daily."
   },
   "seo": {
-    "titleTemplate": "%s | Sample Business",
-    "defaultTitle": "Sample Business | Reliable local service in Pune",
-    "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit.",
-    "keywords": ["local service Pune", "Sample Business", "Pune"],
+    "titleTemplate": "%s | Sugar & Crumb Bakehouse",
+    "defaultTitle": "Sugar & Crumb Bakehouse | Artisan Bakery & Cafe in Bengaluru",
+    "description": "Freshly baked sourdough, cardamom croissants, eggless chocolate cakes, and filter-coffee treats in Indiranagar & Koramangala, Bengaluru.",
+    "keywords": ["bakery Bengaluru", "Indiranagar bakery", "eggless cakes Bengaluru", "sourdough bread", "Sugar & Crumb Bakehouse"],
     "noindex": true
   },
   "compliance": {
@@ -88,167 +106,316 @@
       "shipping": false
     },
     "legalLastUpdated": "2026-12-01",
-    "jurisdiction": "Pune, Maharashtra"
+    "jurisdiction": "Bengaluru, Karnataka",
+    "gstin": "29ABCDE1234F1Z5",
+    "grievanceOfficer": {
+      "name": "Meera Nair",
+      "email": "hello@example.com"
+    }
   },
   "features": {
     "lite": false,
     "smoothScroll": false,
     "whatsappButton": true,
     "mobileCallBar": true,
-    "themeToggle": true
+    "themeToggle": false,
+    "openStatusBanner": true,
+    "cartDrawer": true
   },
   "theme": {
-    "defaultMode": "light"
+    "defaultMode": "light",
+    "colorPreset": "berry"
   },
   "demoBadge": {
     "enabled": true,
-    "label": "Demo website by Web Tattva",
+    "label": "Demo · Built by Web Tattva",
     "href": "https://webtattva.com"
   },
   "forms": {
     "endpoint": ""
   },
+  "blocks": {
+    "trustBadges": {
+      "eyebrow": "Why neighbours love us",
+      "title": "Baked with real butter, zero shortcuts",
+      "subtitle": "Every loaf, pastry, and celebration cake is mixed by hand in our Bengaluru kitchen."
+    },
+    "featuredMenu": {
+      "eyebrow": "Fresh from the oven",
+      "title": "Today's signature bakes",
+      "subtitle": "Tap any treat to pick a size, check allergens, or toss it straight into your WhatsApp order bag."
+    },
+    "offersBand": {
+      "eyebrow": "Sweet deals",
+      "title": "Combo boxes & weekday treats",
+      "subtitle": "Mention these codes in your WhatsApp order or at the Indiranagar counter."
+    },
+    "storyPreview": {
+      "eyebrow": "Our story",
+      "title": "Born from a tiny 2-deck oven and a love for cardamom",
+      "paragraphs": [
+        "We started Sugar & Crumb in 2019 with one sourdough starter named 'Appa', local Nilgiri butter, and a dream to make European viennoiserie feel right at home in Bengaluru.",
+        "Whether you drop in for a warm paneer puff at 9 AM or order an eggless Belgian truffle cake for midnight, everything is baked in small batches the same day."
+      ],
+      "cta": { "label": "Read our full story", "href": "/story" },
+      "image": {
+        "src": "/images/story-coffee-roll.webp",
+        "alt": "Freshly baked cinnamon roll beside a warm cup of coffee",
+        "width": 1200,
+        "height": 801
+      }
+    },
+    "stats": {
+      "eyebrow": "Oven numbers",
+      "title": "Warming up Bengaluru mornings"
+    },
+    "testimonials": {
+      "eyebrow": "Happy crumbs",
+      "title": "What regulars say about us",
+      "subtitle": "Notes from birthday parties, Sunday brunch tables, and morning coffee runs."
+    },
+    "galleryPreview": {
+      "eyebrow": "Bakehouse snapshots",
+      "title": "Straight off the cooling rack",
+      "subtitle": "A peek at our pastry counter, sourdough loaves, and sprinkle-topped cupcakes."
+    },
+    "locationsPreview": {
+      "eyebrow": "Visit or pick up",
+      "title": "Two cosy corners in Bengaluru",
+      "subtitle": "Dine in with board games and filter coffee, or swing by for express counter pickup."
+    },
+    "faq": {
+      "eyebrow": "Good to know",
+      "title": "Questions from our regulars",
+      "subtitle": "Custom cake lead times, eggless options, and delivery info."
+    },
+    "cta": {
+      "title": "Planning a birthday, office party, or Sunday brunch?",
+      "subtitle": "Build your box on our menu and send it straight to our kitchen on WhatsApp — or reserve a sunlit table.",
+      "primary": { "label": "Explore the Menu", "href": "/menu" },
+      "secondary": { "label": "Reserve a Table", "href": "/reserve" }
+    }
+  },
   "pages": {
     "home": {
       "seo": {
-        "title": "Reliable local service in Pune",
-        "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit."
+        "title": "Sugar & Crumb Bakehouse | Artisan Bakery & Cafe in Bengaluru",
+        "description": "Fresh sourdough, cardamom croissants, eggless celebration cakes, and warm coffee in Indiranagar & Koramangala."
       },
+      "sections": [
+        "hero",
+        "trustBadges",
+        "featuredMenu",
+        "offersBand",
+        "storyPreview",
+        "stats",
+        "testimonials",
+        "locationsPreview",
+        "faq",
+        "cta"
+      ],
       "hero": {
-        "eyebrow": "Serving Pune since 2015",
-        "title": "Reliable local service, done right the first time",
-        "subtitle": "Friendly experts, honest prices and on-time visits. Tell us what you need and we will take it from there.",
-        "primaryCta": { "label": "Book a visit", "href": "/contact" },
-        "secondaryCta": { "label": "Our services", "href": "/services" },
-        "highlights": ["Same-week appointments", "Transparent pricing", "Trained, verified staff"],
+        "eyebrow": "Indiranagar & Koramangala · Open 8 AM daily",
+        "title": "Warm ovens, flaky croissants & joyful cakes.",
+        "subtitle": "Hand-laminated pastries, 36-hour sourdough, and 100% eggless celebration cakes — baked fresh in Bengaluru and delivered warm to your door.",
+        "primaryCta": { "label": "Browse Menu & Order", "href": "/menu" },
+        "secondaryCta": { "label": "Reserve a Table", "href": "/reserve" },
+        "highlights": [
+          "Eggless options on every cake",
+          "No-preservative sourdough",
+          "WhatsApp & Swiggy/Zomato"
+        ],
+        "stickerLabel": "Fresh batch at 8:30 AM!",
         "image": {
-          "src": "/images/placeholder-hero.webp",
-          "alt": "Illustration of our team at work",
+          "src": "/images/hero-bakery.webp",
+          "alt": "Golden flaky croissants lined up in the Sugar & Crumb Bakehouse display",
           "width": 1200,
-          "height": 900
+          "height": 1800
         }
-      },
-      "services": {
-        "eyebrow": "What we do",
-        "title": "Services built around you",
-        "subtitle": "Pick a service to see what is included, or message us for something custom."
-      },
-      "stats": {
-        "title": "Trusted by our neighbours"
-      },
-      "testimonials": {
-        "eyebrow": "Reviews",
-        "title": "What our customers say"
-      },
-      "video": {
-        "eyebrow": "Watch",
-        "title": "See how we work",
-        "subtitle": "A two-minute look behind the scenes."
-      },
-      "faq": {
-        "eyebrow": "FAQ",
-        "title": "Questions, answered"
-      },
-      "cta": {
-        "title": "Ready when you are",
-        "subtitle": "Call, WhatsApp or send a message. We usually reply within an hour on working days.",
-        "primary": { "label": "Contact us", "href": "/contact" },
-        "secondary": { "label": "View services", "href": "/services" }
       }
     },
-    "about": {
+    "menu": {
       "seo": {
-        "title": "About us",
-        "description": "Meet the team behind Sample Business and learn how we work."
+        "title": "Menu & Order Online",
+        "description": "Browse our full bakery menu: croissants, sourdough loaves, eggless cakes, puffs, cupcakes, and specialty coffee. Build your WhatsApp order in seconds."
       },
       "header": {
-        "title": "About Sample Business",
-        "subtitle": "A small, local team that cares about doing the job properly."
+        "eyebrow": "Handcrafted daily",
+        "title": "Our Bakehouse Menu",
+        "subtitle": "Filter by dietary preference, search your favourites, and tap any item to customise or add to your WhatsApp bag."
       },
+      "sections": ["menuBrowser", "offersBand", "cta"]
+    },
+    "offers": {
+      "seo": {
+        "title": "Sweet Offers & Combo Boxes",
+        "description": "Save on morning pastry boxes, weekend brunch combos, and custom celebration cakes at Sugar & Crumb Bakehouse."
+      },
+      "header": {
+        "eyebrow": "Deals & combos",
+        "title": "Sweet Offers & Boxes",
+        "subtitle": "Copy any code below and mention it in your WhatsApp order or at the cafe counter."
+      },
+      "sections": ["offersGrid", "featuredMenu", "cta"]
+    },
+    "reserve": {
+      "seo": {
+        "title": "Reserve a Table",
+        "description": "Book a cosy indoor or garden table at Sugar & Crumb Bakehouse in Bengaluru for brunch, coffee dates, or cake tastings."
+      },
+      "header": {
+        "eyebrow": "Dine with us",
+        "title": "Reserve a Table",
+        "subtitle": "Hold a sunny window booth or garden table for brunch, coffee catch-ups, or birthday celebrations."
+      },
+      "sections": ["reserveForm", "locationsPreview", "faq"],
+      "perksTitle": "What to expect at your table",
+      "perks": [
+        "15-minute grace window on all table holds",
+        "Complimentary birthday candle & hand-lettered note on request",
+        "Pet-friendly garden patio in Indiranagar",
+        "High chairs & colouring sheets for little bakers"
+      ]
+    },
+    "story": {
+      "seo": {
+        "title": "Our Story",
+        "description": "Meet the bakers behind Sugar & Crumb Bakehouse and learn how we bake small-batch sourdough and eggless cakes in Bengaluru."
+      },
+      "header": {
+        "eyebrow": "Since 2019",
+        "title": "Our Bakehouse Story",
+        "subtitle": "Slow fermentation, local Indian flavours, and a kitchen that smells like toasted butter at 6 AM."
+      },
+      "sections": ["storyContent", "values", "team", "stats", "cta"],
       "story": {
-        "title": "Our story",
+        "title": "From a home oven in Indiranagar to two lively neighbourhood cafes",
         "paragraphs": [
-          "We started in 2015 with one simple promise: turn up on time, explain things clearly and charge a fair price.",
-          "Today our team serves hundreds of homes and businesses across Pune, and most of our new customers come from word of mouth."
+          "Sugar & Crumb began when baker Ananya Rao started trading weekend sourdough boules and cardamom morning buns with neighbours in Indiranagar. Within six months, the queue outside her apartment gate convinced her to open our first bright-pink storefront on 12th Main.",
+          "Today our pastry team starts rolling butter at 4:30 AM, pairing French lamination techniques with Indian pantry favourites — green cardamom, Mysore filter coffee, Alphonso mango, and single-origin Idukki chocolate.",
+          "Every cake on our menu can be ordered 100% eggless without compromising on crumb or bounce, and our breads ferment naturally for 36 hours with zero commercial improvers."
         ],
         "image": {
-          "src": "/images/placeholder-about.webp",
-          "alt": "Our team in the office",
+          "src": "/images/story-coffee-roll.webp",
+          "alt": "Warm cinnamon roll served beside a ceramic cup of coffee",
           "width": 1200,
-          "height": 900
+          "height": 801
         }
       },
       "values": {
-        "eyebrow": "How we work",
-        "title": "What you can expect",
+        "eyebrow": "Our kitchen promise",
+        "title": "Four things we never compromise on",
         "items": [
-          { "icon": "clock", "title": "On time", "description": "We confirm a time slot and keep it." },
-          { "icon": "shield-check", "title": "Honest pricing", "description": "Clear quotes before any work starts." },
-          { "icon": "smile", "title": "Friendly team", "description": "Trained, verified and polite staff." }
+          {
+            "icon": "sparkles",
+            "title": "Cultured Indian Butter",
+            "description": "We laminate every croissant and puff with grass-fed butter — never margarine or palm oil."
+          },
+          {
+            "icon": "leaf",
+            "title": "Proudly Eggless-Friendly",
+            "description": "Over 80% of our counter is vegetarian & eggless, baked on dedicated trays with clear FSSAI markers."
+          },
+          {
+            "icon": "clock",
+            "title": "36-Hour Fermentation",
+            "description": "Our sourdough loaves rest cold for 36 hours for gentle digestibility and a blistered crust."
+          },
+          {
+            "icon": "heart",
+            "title": "Zero Leftover Waste",
+            "description": "Unsold evening loaves are donated daily to community kitchens across East Bengaluru."
+          }
         ]
       },
       "team": {
-        "eyebrow": "Team",
-        "title": "The people you will meet"
-      },
-      "stats": {
-        "title": "In numbers"
-      }
-    },
-    "services": {
-      "seo": {
-        "title": "Services",
-        "description": "Explore the services offered by Sample Business in Pune."
-      },
-      "header": {
-        "title": "Our services",
-        "subtitle": "Everything we offer, with clear pricing and no surprises."
-      },
-      "detail": {
-        "featuresTitle": "What is included",
-        "ctaTitle": "Interested in this service?",
-        "ctaSubtitle": "Call or WhatsApp us and we will help you book a convenient slot."
+        "eyebrow": "Meet the crew",
+        "title": "The hands behind the whisk",
+        "subtitle": "Sample team profiles for demonstration — replace with your own crew before going live."
       }
     },
     "gallery": {
       "seo": {
         "title": "Gallery",
-        "description": "Photos of our recent work and our workplace."
+        "description": "Photos from our bakery counter, fresh sourdough batches, frosted cupcakes, and cosy cafe corners."
       },
       "header": {
-        "title": "Gallery",
-        "subtitle": "A look at our recent work."
-      }
+        "eyebrow": "Oven to table",
+        "title": "Bakehouse Gallery",
+        "subtitle": "A visual menu of warm mornings, sprinkles, and fresh pastry trays."
+      },
+      "sections": ["galleryGrid", "cta"]
     },
-    "faq": {
+    "locations": {
       "seo": {
-        "title": "Frequently asked questions",
-        "description": "Answers to common questions about our services, pricing and bookings."
+        "title": "Locations & Hours",
+        "description": "Find Sugar & Crumb Bakehouse in Indiranagar and Koramangala, Bengaluru. Check opening hours, seating, and directions."
       },
       "header": {
-        "title": "Frequently asked questions",
-        "subtitle": "Cannot find your answer? Call or WhatsApp us."
+        "eyebrow": "Drop by",
+        "title": "Locations & Hours",
+        "subtitle": "Two Bengaluru neighbourhoods, one warm oven schedule."
+      },
+      "sections": ["locationsGrid", "map", "cta"],
+      "map": {
+        "eyebrow": "Find us",
+        "title": "Indiranagar flagship on the map"
       }
     },
     "contact": {
       "seo": {
-        "title": "Contact us",
-        "description": "Call, WhatsApp, email or visit Sample Business in Pune."
+        "title": "Contact & Custom Cakes",
+        "description": "Message Sugar & Crumb Bakehouse for custom wedding cakes, corporate pastry boxes, or catering in Bengaluru."
       },
       "header": {
-        "title": "Contact us",
-        "subtitle": "We usually reply within an hour on working days."
+        "eyebrow": "Say hello",
+        "title": "Contact & Custom Orders",
+        "subtitle": "Ask about custom celebration cakes, corporate snack boxes, or allergy-friendly bakes."
       },
+      "sections": ["contactMain", "map"],
       "form": {
-        "title": "Send us a message",
-        "subtitle": "Share a few details and we will get back to you."
+        "eyebrow": "Send a note",
+        "title": "Tell us what you're celebrating",
+        "subtitle": "We reply within 2 hours during bakehouse hours."
       },
       "info": {
-        "title": "Reach us directly"
+        "eyebrow": "Direct line",
+        "title": "Call, WhatsApp, or visit"
       },
       "map": {
-        "title": "Find us"
-      }
+        "eyebrow": "Flagship cafe",
+        "title": "Find us in Indiranagar"
+      },
+      "inquiryTopics": [
+        "Custom Birthday / Wedding Cake",
+        "Corporate Pastry Box",
+        "Table & Group Booking",
+        "Feedback or General Question"
+      ]
+    },
+    "qrMenu": {
+      "seo": {
+        "title": "Printable QR Menu",
+        "description": "Print-ready table tent and QR code linking guests straight to the Sugar & Crumb Bakehouse digital menu."
+      },
+      "header": {
+        "eyebrow": "Table & counter print",
+        "title": "Printable QR Menu",
+        "subtitle": "Enter an optional table number, hit Print, and place this card on tables or takeaway bags."
+      },
+      "sections": ["qrMenuSheet"]
+    },
+    "faq": {
+      "seo": {
+        "title": "Frequently Asked Questions",
+        "description": "Answers about eggless cakes, custom orders, delivery radius, and allergens at Sugar & Crumb Bakehouse."
+      },
+      "header": {
+        "eyebrow": "Help desk",
+        "title": "Frequently Asked Questions",
+        "subtitle": "Everything regulars ask before ordering or booking a table."
+      },
+      "sections": ["faqList", "cta"]
     }
   },
   "ui": {
@@ -258,18 +425,17 @@
     "closeMenu": "Close menu",
     "close": "Close",
     "breadcrumb": "Breadcrumb",
-    "menuTitle": "Menu",
-    "toggleTheme": "Toggle dark mode",
-    "callNow": "Call now",
+    "menuTitle": "Navigation",
+    "toggleTheme": "Toggle theme",
+    "callNow": "Call",
     "whatsapp": "WhatsApp",
-    "whatsappAria": "Chat with us on WhatsApp",
-    "email": "Email us",
+    "whatsappAria": "Chat on WhatsApp",
+    "email": "Email",
     "getDirections": "Get directions",
     "learnMore": "Learn more",
     "viewAll": "View all",
-    "backToServices": "All services",
     "sampleBadge": "Sample",
-    "externalLinkSuffix": "(opens in a new tab)",
+    "externalLinkSuffix": "(opens in new tab)",
     "contactInfo": {
       "phone": "Phone",
       "email": "Email",
@@ -278,63 +444,174 @@
       "closed": "Closed"
     },
     "days": {
-      "Mo": "Monday",
-      "Tu": "Tuesday",
-      "We": "Wednesday",
-      "Th": "Thursday",
-      "Fr": "Friday",
-      "Sa": "Saturday",
-      "Su": "Sunday"
+      "Mo": "Mon",
+      "Tu": "Tue",
+      "We": "Wed",
+      "Th": "Thu",
+      "Fr": "Fri",
+      "Sa": "Sat",
+      "Su": "Sun"
     },
     "map": {
-      "load": "Show map",
-      "note": "The map is loaded from Google Maps only when you click.",
-      "iframeTitle": "Map showing our location"
+      "load": "Load interactive map",
+      "note": "Map loads from OpenStreetMap only when you click.",
+      "iframeTitle": "Bakehouse location map"
     },
     "video": {
       "play": "Play video"
     },
     "cookie": {
-      "message": "We use only essential cookies and local storage to run this site. Embedded maps and videos load only when you click them.",
-      "accept": "OK",
-      "decline": "Dismiss",
-      "policyLink": "Privacy policy"
+      "message": "We use essential cookies to keep your order bag saved between pages.",
+      "accept": "Sounds sweet",
+      "decline": "No thanks",
+      "policyLink": "Privacy Policy"
+    },
+    "closedBanner": {
+      "closedPrefix": "Ovens resting right now",
+      "closedMessage": "We're currently closed, but you can still build a WhatsApp pre-order or reserve a table for tomorrow!",
+      "openLabel": "Ovens warm now",
+      "orderCta": "Pre-order on Menu"
+    },
+    "dietary": {
+      "veg": "Veg",
+      "non-veg": "Contains Egg / Non-Veg",
+      "eggless": "100% Eggless",
+      "all": "All"
+    },
+    "badges": {
+      "bestseller": "Bestseller",
+      "spicy": "Spicy",
+      "new": "New",
+      "chefs-special": "Baker's Pick",
+      "sugar-free": "Low Sugar"
+    },
+    "deliveryMode": {
+      "delivery": "Delivery",
+      "pickup": "Counter Pickup",
+      "deliveryNote": "Local Bengaluru delivery within 6 km · 35–45 mins",
+      "pickupNote": "Ready in 20 mins at Indiranagar 12th Main"
+    },
+    "menu": {
+      "searchPlaceholder": "Search croissants, sourdough, cakes...",
+      "allCategories": "All treats",
+      "allTags": "All tags",
+      "addToCart": "Add to bag",
+      "addedLabel": "Added!",
+      "quickView": "Quick view",
+      "viewFullMenu": "See full menu",
+      "emptyTitle": "No bakes match those filters",
+      "emptySubtitle": "Try clearing your search or switching dietary filters.",
+      "resetFilters": "Reset filters",
+      "allergensLabel": "Allergens",
+      "chooseOption": "Choose size / variant",
+      "specialNoteLabel": "Cake message or kitchen note (optional)",
+      "specialNotePlaceholder": "e.g. 'Happy Birthday Diya!' or warm it up",
+      "currencySymbol": "₹",
+      "unavailableLabel": "Sold out today"
+    },
+    "cart": {
+      "buttonLabel": "Bag",
+      "title": "Your Bakehouse Bag",
+      "emptyTitle": "Your bag is empty",
+      "emptySubtitle": "Add a warm croissant, sourdough loaf, or celebration cake to build a WhatsApp order.",
+      "browseMenuCta": "Browse Menu",
+      "subtotalLabel": "Items total",
+      "packagingLabel": "Eco-box & packing",
+      "packagingFeeText": "Free",
+      "customerNameLabel": "Your name",
+      "customerNamePlaceholder": "e.g. Rohan Sharma",
+      "customerPhoneLabel": "Mobile number",
+      "customerPhonePlaceholder": "+91 98765 43210",
+      "addressLabel": "Delivery address",
+      "addressPlaceholder": "Flat / House no., street, landmark in Bengaluru",
+      "pickupTimeLabel": "Preferred pickup time",
+      "pickupTimePlaceholder": "e.g. Today 5:30 PM",
+      "orderWhatsappCta": "Send Order on WhatsApp",
+      "copySummaryCta": "Copy order text",
+      "copiedLabel": "Copied!",
+      "clearCart": "Clear bag",
+      "whatsappGreeting": "Hi Sugar & Crumb Bakehouse! I'd like to place an order:",
+      "orderReadyNote": "No online payment needed — pay via UPI or cash when confirmed on WhatsApp.",
+      "validationError": "Please enter your name, phone number, and delivery address or pickup time."
+    },
+    "offers": {
+      "copyCode": "Copy code",
+      "copiedCode": "Copied!",
+      "validUntilPrefix": "Valid till",
+      "minOrderPrefix": "Min. order",
+      "orderNowCta": "Use on Menu"
+    },
+    "reserve": {
+      "dateLabel": "Preferred date",
+      "timeLabel": "Time slot",
+      "guestsLabel": "Party size",
+      "seatingLabel": "Seating area",
+      "occasionLabel": "Occasion (optional)",
+      "nameLabel": "Full name",
+      "phoneLabel": "Phone / WhatsApp",
+      "emailLabel": "Email (optional)",
+      "notesLabel": "Special requests",
+      "notesPlaceholder": "High chair, cake candle, pet-friendly table...",
+      "submitCta": "Confirm Table Hold",
+      "submittingCta": "Holding your table...",
+      "successTitle": "Table reserved! See you soon",
+      "successMessage": "We've logged your table request. Show this reference at the host desk when you arrive.",
+      "referenceLabel": "Booking reference",
+      "bookAnotherCta": "Make another reservation",
+      "seatingOptions": ["Indoor Window Booth", "Garden Patio (Pet-Friendly)", "Bakery Counter Bar"],
+      "occasionOptions": ["Casual Coffee / Brunch", "Birthday", "Anniversary", "Work Catch-up"],
+      "timeSlots": ["09:00 AM", "11:00 AM", "01:00 PM", "04:00 PM", "06:30 PM", "08:00 PM"],
+      "guestRange": { "min": 1, "max": 12 }
+    },
+    "locations": {
+      "primaryBadge": "Flagship Kitchen",
+      "seatingPrefix": "Seating:",
+      "hoursTitle": "Hours",
+      "callBranch": "Call branch"
+    },
+    "qrMenu": {
+      "tableLabel": "Table or Counter Number (optional)",
+      "tablePlaceholder": "e.g. Table 04",
+      "printCta": "Print QR Card",
+      "scanPrompt": "Scan with your phone camera to browse today's menu & order",
+      "menuLinkLabel": "Menu URL",
+      "compactMenuTitle": "Quick Counter Highlights"
     },
     "form": {
       "labels": {
         "name": "Your name",
-        "phone": "Phone number",
+        "phone": "Phone / WhatsApp",
         "email": "Email",
-        "service": "Service",
-        "message": "How can we help?",
-        "consent": "I agree to be contacted about my enquiry and accept the privacy policy."
+        "service": "What can we bake for you?",
+        "message": "Tell us more",
+        "consent": "I agree to be contacted on phone or WhatsApp regarding my enquiry."
       },
       "placeholders": {
-        "name": "Full name",
+        "name": "e.g. Priya Menon",
         "phone": "+91 98765 43210",
         "email": "you@example.com",
-        "message": "Tell us a little about what you need"
+        "message": "Share event date, guest count, or flavour ideas..."
       },
-      "optional": "optional",
-      "selectService": "Not sure yet",
-      "submit": "Send message",
-      "submitting": "Sending…",
-      "successTitle": "Thank you!",
-      "successMessage": "Your message has been received. We will get back to you shortly.",
-      "errorMessage": "Something went wrong. Please try again, or call or WhatsApp us.",
+      "optional": "(optional)",
+      "selectService": "Pick a topic",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "successTitle": "Message received!",
+      "successMessage": "Our bakehouse team will get back to you within 2 hours.",
+      "errorMessage": "Something went wrong. Please call or WhatsApp us directly.",
       "errors": {
         "required": "This field is required.",
         "invalidEmail": "Please enter a valid email address.",
-        "invalidPhone": "Please enter a valid phone number.",
-        "tooShort": "This is too short.",
-        "tooLong": "This is too long.",
-        "consent": "Please accept to continue."
+        "invalidPhone": "Please enter a valid 10-digit phone number.",
+        "tooShort": "Please write a little more.",
+        "tooLong": "That's a bit too long — please shorten it.",
+        "consent": "Please tick the box so we can reply."
       }
     },
     "footer": {
-      "contact": "Contact",
-      "legal": "Legal",
-      "followUs": "Follow us",
+      "contact": "Visit or Call",
+      "legal": "Policies",
+      "followUs": "Follow the crumbs",
       "gstin": "GSTIN"
     },
     "legal": {
@@ -342,9 +619,9 @@
     },
     "notFound": {
       "code": "404",
-      "title": "Page not found",
-      "message": "The page you are looking for does not exist or has moved.",
-      "cta": "Back to home"
+      "title": "Oops, this crumb rolled away!",
+      "message": "We couldn't find that page. Head back to our warm menu or home page.",
+      "cta": "Back to Bakehouse"
     }
   }
 }

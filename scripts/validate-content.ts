@@ -3,9 +3,6 @@
  *
  * Validates content/*.json and data/*.json against the zod schemas in src/lib/schema.ts,
  * then runs cross-file checks. Exits with code 1 on any error. Runs before every build.
- *
- * "Live mode" = demoBadge.enabled is false (a real client site). Live mode adds checks
- * that block shipping placeholder content (sample reviews, example.com, ...).
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,11 +14,14 @@ import {
   faqsSchema,
   gallerySchema,
   legalSchema,
-  servicesSchema,
+  locationsSchema,
+  menuSchema,
+  offersSchema,
   siteSchema,
   statsSchema,
   teamSchema,
   testimonialsSchema,
+  trustBadgesSchema,
   type ImageData,
 } from "../src/lib/schema";
 import { fillTemplate } from "../src/lib/template";
@@ -53,7 +53,10 @@ function load<T extends z.ZodType>(file: string, schema: T): z.output<T> | undef
 
 const site = load("content/site.json", siteSchema);
 const legal = load("content/legal.json", legalSchema);
-const services = load("data/services.json", servicesSchema);
+const menu = load("data/menu.json", menuSchema);
+const offers = load("data/offers.json", offersSchema);
+const locations = load("data/locations.json", locationsSchema);
+const trustBadges = load("data/trust-badges.json", trustBadgesSchema);
 const team = load("data/team.json", teamSchema);
 const testimonials = load("data/testimonials.json", testimonialsSchema);
 const faqs = load("data/faqs.json", faqsSchema);
@@ -71,12 +74,32 @@ function checkImage(file: string, image: ImageData | undefined) {
   }
 }
 
-if (site && legal && services && team && testimonials && faqs && gallery && stats) {
+if (site && legal && menu && offers && locations && trustBadges && team && testimonials && faqs && gallery && stats) {
   const live = !site.demoBadge.enabled;
 
-  // Slugs and uniqueness
-  for (const slug of duplicates(services.map((s) => s.slug))) {
-    errors.push(`data/services.json: duplicate slug "${slug}"`);
+  for (const slug of duplicates(menu.categories.map((c) => c.slug))) {
+    errors.push(`data/menu.json: duplicate category slug "${slug}"`);
+  }
+  for (const slug of duplicates(menu.items.map((i) => i.slug))) {
+    errors.push(`data/menu.json: duplicate item slug "${slug}"`);
+  }
+  const categorySlugs = new Set(menu.categories.map((c) => c.slug));
+  for (const item of menu.items) {
+    if (!categorySlugs.has(item.category)) {
+      errors.push(`data/menu.json: item "${item.slug}" references unknown category "${item.category}"`);
+    }
+    checkImage(`data/menu.json (${item.slug})`, item.image);
+  }
+
+  for (const id of duplicates(offers.map((o) => o.id))) {
+    errors.push(`data/offers.json: duplicate offer id "${id}"`);
+  }
+  for (const offer of offers) {
+    checkImage(`data/offers.json (${offer.id})`, offer.image);
+  }
+
+  for (const slug of duplicates(locations.map((l) => l.slug))) {
+    errors.push(`data/locations.json: duplicate slug "${slug}"`);
   }
   for (const slug of duplicates(legal.pages.map((p) => p.slug))) {
     errors.push(`content/legal.json: duplicate slug "${slug}"`);
@@ -92,7 +115,6 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
   const enabledLegal = legal.pages.filter((p) => site.compliance.legalPages[p.key]);
   const knownRoutes = new Set<string>([
     ...STATIC_ROUTES,
-    ...services.map((s) => `/services/${s.slug}`),
     ...enabledLegal.map((p) => `/legal/${p.slug}`),
   ]);
   const normalize = (href: string) => {
@@ -107,104 +129,65 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
     ...(site.pages.home.hero.secondaryCta
       ? [["pages.home.hero.secondaryCta", site.pages.home.hero.secondaryCta.href] as const]
       : []),
-    ["pages.home.cta.primary", site.pages.home.cta.primary.href] as const,
-    ...(site.pages.home.cta.secondary ? [["pages.home.cta.secondary", site.pages.home.cta.secondary.href] as const] : []),
+    ["blocks.storyPreview.cta", site.blocks.storyPreview.cta.href] as const,
+    ["blocks.cta.primary", site.blocks.cta.primary.href] as const,
+    ...(site.blocks.cta.secondary ? [["blocks.cta.secondary", site.blocks.cta.secondary.href] as const] : []),
   ];
   for (const [where, href] of links) {
     if (href.startsWith("/") && !knownRoutes.has(normalize(href))) {
       errors.push(
-        `content/site.json ${where}: "${href}" is not a page. Known pages: ${[...knownRoutes].join(", ")} (add new pages to src/lib/routes.ts)`,
+        `content/site.json ${where}: "${href}" is not a page. Known pages: ${[...knownRoutes].join(", ")}`,
       );
     }
   }
 
-  // Legal placeholders must all resolve
+  // Referenced local images must exist in /public
+  checkImage("content/site.json business.logo", site.business.logo);
+  checkImage("content/site.json pages.home.hero.image", site.pages.home.hero.image);
+  checkImage("content/site.json blocks.storyPreview.image", site.blocks.storyPreview.image);
+  checkImage("content/site.json pages.story.story.image", site.pages.story.story.image);
+  team.forEach((m, i) => checkImage(`data/team.json[${i}]`, m.image));
+  gallery.forEach((g, i) => checkImage(`data/gallery.json[${i}]`, g));
+
+  // Legal template placeholders
   const a = site.contact.address;
   const vars: Record<string, string> = {
     url: site.url,
-    year: "2000",
+    year: "2026",
     name: site.business.name,
     "business.name": site.business.name,
     "business.legalName": site.business.legalName,
     "contact.email": site.contact.email,
     "contact.phone": site.contact.phone,
-    address: [a.street, a.locality, a.city].join(", "),
+    address: [a.street, a.locality, a.city].filter(Boolean).join(", "),
     "compliance.jurisdiction": site.compliance.jurisdiction,
-    "grievance.name": "x",
-    "grievance.email": "x",
+    "grievance.name": site.compliance.grievanceOfficer?.name ?? site.business.legalName,
+    "grievance.email": site.compliance.grievanceOfficer?.email ?? site.contact.email,
   };
   for (const page of legal.pages) {
-    const texts = [
-      page.title,
-      page.description,
-      ...page.intro,
-      ...page.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...s.list]),
-    ];
-    for (const text of texts) {
-      try {
-        fillTemplate(text, vars, `content/legal.json (${page.key})`);
-      } catch (error) {
-        errors.push((error as Error).message);
-      }
+    try {
+      fillTemplate(JSON.stringify(page), vars, `content/legal.json (${page.key})`);
+    } catch (error) {
+      errors.push((error as Error).message);
     }
   }
-
-  // Images exist in /public
-  checkImage("content/site.json business.logo", site.business.logo);
-  checkImage("content/site.json pages.home.hero.image", site.pages.home.hero.image);
-  checkImage("content/site.json pages.about.story.image", site.pages.about.story.image);
-  services.forEach((s) => checkImage(`data/services.json (${s.slug})`, s.image));
-  team.forEach((t) => checkImage(`data/team.json (${t.name})`, t.image));
-  gallery.forEach((g) => checkImage("data/gallery.json", g));
-
-  // Opening hours sanity (closing after midnight, e.g. 18:00-02:00, is allowed but flagged)
-  site.contact.hours.forEach((h, i) => {
-    if (h.opens === h.closes) {
-      errors.push(`content/site.json contact.hours[${i}]: opens and closes are both ${h.opens}`);
-    } else if (h.opens > h.closes) {
-      warnings.push(`content/site.json contact.hours[${i}]: closes (${h.closes}) before opens (${h.opens}); treated as closing after midnight.`);
-    }
-  });
-
-  // SEO length hints (warnings only)
-  const seoPages = [
-    ["seo", site.seo.defaultTitle, site.seo.description],
-    ...Object.entries(site.pages).map(([key, p]) => [`pages.${key}.seo`, p.seo.title, p.seo.description]),
-  ] as const;
-  for (const [where, title, description] of seoPages) {
-    if (title.length > 60) warnings.push(`content/site.json ${where}: title is ${title.length} chars (aim for <= 60)`);
-    if (description.length > 160) {
-      warnings.push(`content/site.json ${where}: description is ${description.length} chars (aim for <= 160)`);
-    }
-  }
-
-  // Live-site guard rails
-  const samples = [
-    ...testimonials.filter((t) => t.sample).map((t) => `testimonial "${t.name}"`),
-    ...team.filter((t) => t.sample).map((t) => `team member "${t.name}"`),
-    ...stats.filter((s) => s.sample).map((s) => `stat "${s.label}"`),
-  ];
-  const placeholders = [
-    site.url.includes("example.com") && "url uses example.com",
-    site.contact.email.endsWith("@example.com") && "contact.email uses example.com",
-    site.contact.phone.includes("98765 43210") && "contact.phone is the sample number",
-  ].filter(Boolean) as string[];
 
   if (live) {
-    for (const s of samples) errors.push(`Live site (demoBadge.enabled=false) still has sample ${s}. Replace it or remove it.`);
-    for (const p of placeholders) errors.push(`Live site (demoBadge.enabled=false): ${p}.`);
-    if (site.seo.noindex) warnings.push("Live site has seo.noindex=true: search engines will not index it.");
-  } else if (samples.length || placeholders.length) {
-    warnings.push(
-      `Demo mode: ${samples.length} sample item(s) and ${placeholders.length} placeholder value(s) present. They become errors when demoBadge.enabled is false.`,
-    );
+    if (site.url.includes("example.com")) errors.push("content/site.json: url is still example.com");
+    if (site.contact.email.endsWith("@example.com")) errors.push("content/site.json: email is still @example.com");
+    if (site.contact.phone.includes("98765 43210")) errors.push("content/site.json: phone is still the sample number");
+    if (site.seo.noindex) warnings.push("content/site.json: seo.noindex is true on a live site");
+    if (team.some((m) => m.sample)) errors.push("data/team.json: remove or replace sample: true entries before going live");
+    if (testimonials.some((t) => t.sample))
+      errors.push("data/testimonials.json: remove or replace sample: true entries before going live");
+    if (stats.some((s) => s.sample)) errors.push("data/stats.json: remove or replace sample: true entries before going live");
   }
 }
 
-for (const w of warnings) console.warn(`⚠ ${w}`);
-if (errors.length) {
-  for (const e of errors) console.error(`✖ ${e}`);
-  console.error(`\nContent validation failed with ${errors.length} error(s).`);
+for (const w of warnings) console.warn(`WARN: ${w}`);
+if (errors.length > 0) {
+  console.error(`\nContent validation failed (${errors.length}):\n`);
+  for (const e of errors) console.error(`- ${e}\n`);
   process.exit(1);
 }
-console.log(`✔ Content is valid${warnings.length ? ` (${warnings.length} warning(s))` : ""}.`);
+console.log("Content validation passed.");

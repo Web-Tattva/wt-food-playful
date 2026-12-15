@@ -1,0 +1,44 @@
+[
+  {
+    "id": "morning-box",
+    "title": "Morning Croissant & Coffee Combo",
+    "subtitle": "Pick any 2 croissants + 2 lattes for your Indiranagar morning walk.",
+    "code": "MORNING15",
+    "discountLabel": "15% OFF",
+    "validUntil": "31 Dec 2026",
+    "minOrder": "₹600",
+    "badge": "Weekday 8–11 AM",
+    "image": {
+      "src": "/images/cinnamon-roll-latte.webp",
+      "alt": "Cinnamon roll and latte morning combo",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "id": "birthday-sprinkle",
+    "title": "Free 4 Cupcakes on 1 Kg Celebration Cakes",
+    "subtitle": "Order any 1 Kg eggless cake via WhatsApp and get 4 sprinkle cupcakes on the house.",
+    "code": "PARTYBOX",
+    "discountLabel": "4 FREE CUPCAKES",
+    "validUntil": "31 Dec 2026",
+    "minOrder": "₹1,500",
+    "badge": "Celebrations",
+    "image": {
+      "src": "/images/sprinkle-cupcakes.webp",
+      "alt": "Pink frosted cupcakes with colourful sprinkles",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "id": "sourdough-weekend",
+    "title": "Weekend Sourdough + Butter Croissant Duo",
+    "subtitle": "Flat ₹100 off when you pair a 36-hour Country Sourdough loaf with 2 croissants.",
+    "code": "LOAFLOVE",
+    "discountLabel": "₹100 OFF",
+    "validUntil": "31 Dec 2026",
+    "minOrder": "₹650",
+    "badge": "Sat & Sun"
+  }
+]

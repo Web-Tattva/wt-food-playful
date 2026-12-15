@@ -1,5 +1,20 @@
 [
-  { "name": "Asha Patil", "role": "Founder", "bio": "Started the business in 2015 and still leads every new project.", "sample": true },
-  { "name": "Rahul Deshmukh", "role": "Operations lead", "bio": "Makes sure every visit happens on time and to standard.", "sample": true },
-  { "name": "Neha Kulkarni", "role": "Customer care", "bio": "Your first point of contact for bookings and questions.", "sample": true }
+  {
+    "name": "Ananya Rao",
+    "role": "Head Baker & Founder",
+    "bio": "Trained in sourdough lamination and obsessed with pairing Indian spices with French pastry.",
+    "sample": true
+  },
+  {
+    "name": "Karthik Hegde",
+    "role": "Pastry & Cake Chef",
+    "bio": "Leads our eggless celebration cake studio and single-origin chocolate ganache lab.",
+    "sample": true
+  },
+  {
+    "name": "Meera Nair",
+    "role": "Coffee Roaster & Cafe Lead",
+    "bio": "Curates our Chikmagalur espresso blends and oversees both Bengaluru cafes.",
+    "sample": true
+  }
 ]

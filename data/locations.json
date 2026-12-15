@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "indiranagar-flagship",
+    "name": "Indiranagar Flagship Bakehouse",
+    "address": "42, 12th Main Road, HAL 2nd Stage",
+    "locality": "Indiranagar",
+    "city": "Bengaluru",
+    "pincode": "560038",
+    "phone": "+91 98765 43210",
+    "hours": [
+      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "21:30" },
+      { "days": ["Sa", "Su"], "opens": "08:00", "closes": "22:30" }
+    ],
+    "hoursNote": "Fresh sourdough drops at 8:30 AM & 4:00 PM.",
+    "geo": { "lat": 12.9716, "lng": 77.6412 },
+    "seatingCapacity": "38 seats (indoor + pet-friendly garden)",
+    "features": ["Main Baking Kitchen", "Pet-Friendly Patio", "Board Games", "Express Pickup"],
+    "isPrimary": true
+  },
+  {
+    "slug": "koramangala-espresso-bar",
+    "name": "Koramangala Pastry & Espresso Bar",
+    "address": "118, 60 Feet Road, 4th Block",
+    "locality": "Koramangala",
+    "city": "Bengaluru",
+    "pincode": "560034",
+    "phone": "+91 98765 43211",
+    "hours": [
+      { "days": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], "opens": "08:30", "closes": "21:30" }
+    ],
+    "hoursNote": "Cupcake & slice bar restocked every 2 hours.",
+    "geo": { "lat": 12.9352, "lng": 77.6245 },
+    "seatingCapacity": "22 seats (window bar + courtyard)",
+    "features": ["Specialty Espresso", "Takeaway Counter", "Custom Cake Pickup"],
+    "isPrimary": false
+  }
+]

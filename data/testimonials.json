@@ -1,5 +1,23 @@
 [
-  { "name": "Priya S.", "location": "Kothrud", "quote": "On time, polite and the price was exactly what they quoted. Highly recommended.", "rating": 5, "sample": true },
-  { "name": "Amit K.", "location": "Baner", "quote": "Booked on WhatsApp in the morning and the job was done the same afternoon.", "rating": 5, "sample": true },
-  { "name": "Sneha R.", "location": "Viman Nagar", "quote": "Clear explanations and great follow-up. We have signed up for the annual plan.", "rating": 4, "sample": true }
+  {
+    "name": "Divya Krishnan",
+    "location": "Indiranagar",
+    "quote": "The Malabar cardamom croissant still warm at 9 AM is unbeatable. Ordered our daughter's eggless truffle cake via WhatsApp and it arrived right on time!",
+    "rating": 5,
+    "sample": true
+  },
+  {
+    "name": "Siddharth Verma",
+    "location": "Koramangala",
+    "quote": "Finally a sourdough loaf in Bengaluru with a proper blistered crust. Their Guntur chilli paneer puff is our weekend ritual.",
+    "rating": 5,
+    "sample": true
+  },
+  {
+    "name": "Neha & Arjun",
+    "location": "Domlur",
+    "quote": "Cosy garden patio, dog-friendly, and the filter-coffee tiramisu is pure magic. Table reservation took 30 seconds.",
+    "rating": 5,
+    "sample": true
+  }
 ]

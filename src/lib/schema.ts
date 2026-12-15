@@ -5,13 +5,14 @@
  * - `pnpm validate` (scripts/validate-content.ts) runs these plus cross-file checks.
  * - src/lib/data.ts parses with these too, so `pnpm build` fails on invalid content.
  *
- * This file is imported by client components (contact form), so keep it free of
- * heavy imports: only zod and plain string lists.
+ * This file is imported by client components (forms, menu browser, cart), so keep it
+ * free of heavy imports: only zod and plain string lists.
  */
 import { z } from "zod";
 
 import { ICON_NAMES } from "@/components/primitives/icon-names";
 import { BUSINESS_CATEGORIES } from "@/lib/seo/categories";
+import { COLOR_PRESET_NAMES } from "@/theme/presets";
 
 /* -------------------------------------------------------------------------- */
 /* Building blocks                                                            */
@@ -19,7 +20,7 @@ import { BUSINESS_CATEGORIES } from "@/lib/seo/categories";
 
 export const text = z.string().trim().min(1, "Must not be empty");
 
-/** Internal path ("/about"), in-page anchor ("#contact"), or absolute http(s)/mailto/tel URL. */
+/** Internal path ("/story"), in-page anchor ("#contact"), or absolute http(s)/mailto/tel URL. */
 export const href = text.refine(
   (v) => /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/.test(v),
   "Must start with '/', '#', 'https://', 'http://', 'mailto:' or 'tel:'",
@@ -55,6 +56,9 @@ export const SOCIAL_PLATFORMS = [
   "telegram",
 ] as const;
 
+export const DIETARY_TYPES = ["veg", "non-veg", "eggless"] as const;
+export const MENU_TAGS = ["bestseller", "spicy", "new", "chefs-special", "sugar-free"] as const;
+
 export const linkSchema = z.strictObject({
   label: text,
   href,
@@ -65,7 +69,6 @@ export const imageSchema = z.strictObject({
   alt: z.string().trim(), // "" is allowed for purely decorative images
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** Optional tiny base64 placeholder. If omitted, a neutral shimmer is used. */
   blurDataURL: z.string().startsWith("data:image/").optional(),
 });
 
@@ -81,9 +84,32 @@ export const pageSeoSchema = z.strictObject({
 });
 
 const pageHeaderSchema = z.strictObject({
+  eyebrow: text.optional(),
   title: text,
   subtitle: text.optional(),
 });
+
+/* -------------------------------------------------------------------------- */
+/* Section keys (reorderable per page from site.json)                         */
+/* -------------------------------------------------------------------------- */
+
+export const SHARED_SECTION_KEYS = [
+  "trustBadges",
+  "featuredMenu",
+  "offersBand",
+  "storyPreview",
+  "stats",
+  "testimonials",
+  "galleryPreview",
+  "locationsPreview",
+  "faq",
+  "cta",
+] as const;
+
+export type SharedSectionKey = (typeof SHARED_SECTION_KEYS)[number];
+
+const sectionsSchema = <T extends readonly [string, ...string[]]>(pageKeys: T) =>
+  z.array(z.enum([...SHARED_SECTION_KEYS, ...pageKeys] as [string, ...string[]])).min(1);
 
 /* -------------------------------------------------------------------------- */
 /* content/site.json                                                          */
@@ -91,15 +117,15 @@ const pageHeaderSchema = z.strictObject({
 
 const addressSchema = z.strictObject({
   street: text,
-  locality: z.string().trim(), // area / neighbourhood, may be ""
+  locality: z.string().trim(),
   city: text,
-  region: text, // state / province
+  region: text,
   postalCode: text,
   country: text,
   countryCode: z.string().regex(/^[A-Z]{2}$/, "ISO 3166-1 alpha-2, e.g. IN"),
 });
 
-const hoursSchema = z.strictObject({
+export const hoursSchema = z.strictObject({
   days: z.array(daySchema).min(1),
   opens: time24,
   closes: time24,
@@ -121,7 +147,6 @@ const uiSchema = z.strictObject({
   getDirections: text,
   learnMore: text,
   viewAll: text,
-  backToServices: text,
   sampleBadge: text,
   externalLinkSuffix: text,
   contactInfo: z.strictObject({
@@ -153,6 +178,120 @@ const uiSchema = z.strictObject({
     accept: text,
     decline: text,
     policyLink: text,
+  }),
+  closedBanner: z.strictObject({
+    closedPrefix: text,
+    closedMessage: text,
+    openLabel: text,
+    orderCta: text,
+  }),
+  dietary: z.strictObject({
+    veg: text,
+    "non-veg": text,
+    eggless: text,
+    all: text,
+  }),
+  badges: z.strictObject({
+    bestseller: text,
+    spicy: text,
+    new: text,
+    "chefs-special": text,
+    "sugar-free": text,
+  }),
+  deliveryMode: z.strictObject({
+    delivery: text,
+    pickup: text,
+    deliveryNote: text,
+    pickupNote: text,
+  }),
+  menu: z.strictObject({
+    searchPlaceholder: text,
+    allCategories: text,
+    allTags: text,
+    addToCart: text,
+    addedLabel: text,
+    quickView: text,
+    viewFullMenu: text,
+    emptyTitle: text,
+    emptySubtitle: text,
+    resetFilters: text,
+    allergensLabel: text,
+    chooseOption: text,
+    specialNoteLabel: text,
+    specialNotePlaceholder: text,
+    currencySymbol: text,
+    unavailableLabel: text,
+  }),
+  cart: z.strictObject({
+    buttonLabel: text,
+    title: text,
+    emptyTitle: text,
+    emptySubtitle: text,
+    browseMenuCta: text,
+    subtotalLabel: text,
+    packagingLabel: text,
+    packagingFeeText: text,
+    customerNameLabel: text,
+    customerNamePlaceholder: text,
+    customerPhoneLabel: text,
+    customerPhonePlaceholder: text,
+    addressLabel: text,
+    addressPlaceholder: text,
+    pickupTimeLabel: text,
+    pickupTimePlaceholder: text,
+    orderWhatsappCta: text,
+    copySummaryCta: text,
+    copiedLabel: text,
+    clearCart: text,
+    whatsappGreeting: text,
+    orderReadyNote: text,
+    validationError: text,
+  }),
+  offers: z.strictObject({
+    copyCode: text,
+    copiedCode: text,
+    validUntilPrefix: text,
+    minOrderPrefix: text,
+    orderNowCta: text,
+  }),
+  reserve: z.strictObject({
+    dateLabel: text,
+    timeLabel: text,
+    guestsLabel: text,
+    seatingLabel: text,
+    occasionLabel: text,
+    nameLabel: text,
+    phoneLabel: text,
+    emailLabel: text,
+    notesLabel: text,
+    notesPlaceholder: text,
+    submitCta: text,
+    submittingCta: text,
+    successTitle: text,
+    successMessage: text,
+    referenceLabel: text,
+    bookAnotherCta: text,
+    seatingOptions: z.array(text).min(1),
+    occasionOptions: z.array(text).min(1),
+    timeSlots: z.array(text).min(1),
+    guestRange: z.strictObject({
+      min: z.number().int().min(1),
+      max: z.number().int().min(2),
+    }),
+  }),
+  locations: z.strictObject({
+    primaryBadge: text,
+    seatingPrefix: text,
+    hoursTitle: text,
+    callBranch: text,
+  }),
+  qrMenu: z.strictObject({
+    tableLabel: text,
+    tablePlaceholder: text,
+    printCta: text,
+    scanPrompt: text,
+    menuLinkLabel: text,
+    compactMenuTitle: text,
   }),
   form: z.strictObject({
     labels: z.strictObject({
@@ -202,9 +341,34 @@ const uiSchema = z.strictObject({
   }),
 });
 
+const blocksSchema = z.strictObject({
+  trustBadges: sectionCopySchema,
+  featuredMenu: sectionCopySchema,
+  offersBand: sectionCopySchema,
+  storyPreview: z.strictObject({
+    eyebrow: text.optional(),
+    title: text,
+    paragraphs: z.array(text).min(1),
+    cta: linkSchema,
+    image: imageSchema.optional(),
+  }),
+  stats: sectionCopySchema,
+  testimonials: sectionCopySchema,
+  galleryPreview: sectionCopySchema,
+  locationsPreview: sectionCopySchema,
+  faq: sectionCopySchema,
+  cta: z.strictObject({
+    title: text,
+    subtitle: text.optional(),
+    primary: linkSchema,
+    secondary: linkSchema.optional(),
+  }),
+});
+
 const pagesSchema = z.strictObject({
   home: z.strictObject({
     seo: pageSeoSchema,
+    sections: sectionsSchema(["hero"]),
     hero: z.strictObject({
       eyebrow: text.optional(),
       title: text,
@@ -212,23 +376,31 @@ const pagesSchema = z.strictObject({
       primaryCta: linkSchema,
       secondaryCta: linkSchema.optional(),
       highlights: z.array(text).max(4),
+      stickerLabel: text.optional(),
       image: imageSchema.optional(),
     }),
-    services: sectionCopySchema,
-    stats: sectionCopySchema,
-    testimonials: sectionCopySchema,
-    video: sectionCopySchema,
-    faq: sectionCopySchema,
-    cta: z.strictObject({
-      title: text,
-      subtitle: text.optional(),
-      primary: linkSchema,
-      secondary: linkSchema.optional(),
-    }),
   }),
-  about: z.strictObject({
+  menu: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsSchema(["menuBrowser"]),
+  }),
+  offers: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsSchema(["offersGrid"]),
+  }),
+  reserve: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsSchema(["reserveForm"]),
+    perksTitle: text,
+    perks: z.array(text).min(1),
+  }),
+  story: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsSchema(["storyContent", "values", "team"]),
     story: z.strictObject({
       title: text,
       paragraphs: z.array(text).min(1),
@@ -240,40 +412,43 @@ const pagesSchema = z.strictObject({
         .max(6),
     }),
     team: sectionCopySchema,
-    stats: sectionCopySchema,
-  }),
-  services: z.strictObject({
-    seo: pageSeoSchema,
-    header: pageHeaderSchema,
-    detail: z.strictObject({
-      featuresTitle: text,
-      ctaTitle: text,
-      ctaSubtitle: text.optional(),
-    }),
   }),
   gallery: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsSchema(["galleryGrid"]),
   }),
-  faq: z.strictObject({
+  locations: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsSchema(["locationsGrid", "map"]),
+    map: sectionCopySchema,
   }),
   contact: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsSchema(["contactMain", "map"]),
     form: sectionCopySchema,
     info: sectionCopySchema,
     map: sectionCopySchema,
+    inquiryTopics: z.array(text).min(1),
+  }),
+  qrMenu: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsSchema(["qrMenuSheet"]),
+  }),
+  faq: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsSchema(["faqList"]),
   }),
 });
 
 export const siteSchema = z.strictObject({
-  /** Canonical production origin, no trailing slash. Used for canonical URLs, sitemap, OG. */
   url: z
     .url({ protocol: /^https?$/ })
     .refine((v) => !v.endsWith("/"), "No trailing slash, e.g. https://example.com"),
-  /** BCP 47 locale for <html lang> and Open Graph, e.g. en-IN. */
   locale: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/, "e.g. en or en-IN"),
   business: z.strictObject({
     name: text,
@@ -281,20 +456,14 @@ export const siteSchema = z.strictObject({
     tagline: text,
     description: text.max(500),
     category: z.enum(BUSINESS_CATEGORIES),
-    /** Optional schema.org type override, e.g. "Dentist". Wins over the category mapping. */
     schemaType: text.optional(),
     foundedYear: z.number().int().min(1800).max(2100).optional(),
-    /** schema.org priceRange, e.g. "₹₹" */
     priceRange: text.optional(),
-    /** Optional logo. If omitted, the business name is shown as text. */
     logo: imageSchema.optional(),
   }),
   contact: z.strictObject({
-    /** Display format, e.g. "+91 98765 43210". tel: link is derived from it. */
     phone: text.regex(/^\+?[\d\s\-()]{7,20}$/, "Digits, spaces, +, -, ( ) only"),
-    /** Digits only with country code, no +, e.g. 919876543210. */
     whatsapp: z.string().regex(/^\d{8,15}$/, "Digits only incl. country code, no +"),
-    /** Prefilled WhatsApp message. {name} is replaced with the business name. */
     whatsappMessage: text,
     email: z.email(),
     address: addressSchema,
@@ -303,8 +472,11 @@ export const siteSchema = z.strictObject({
       lng: z.number().min(-180).max(180),
     }),
     hours: z.array(hoursSchema),
-    /** Optional free text under the hours, e.g. "Open on public holidays by appointment". */
     hoursNote: text.optional(),
+  }),
+  deliveryPartners: z.strictObject({
+    swiggy: z.strictObject({ label: text, url: z.url({ protocol: /^https$/ }) }).optional(),
+    zomato: z.strictObject({ label: text, url: z.url({ protocol: /^https$/ }) }).optional(),
   }),
   social: z.array(
     z.strictObject({
@@ -315,7 +487,6 @@ export const siteSchema = z.strictObject({
   ),
   youtube: z.strictObject({
     channelUrl: z.url({ protocol: /^https$/ }).optional(),
-    /** 11-character YouTube video id shown on the home page. Omit to hide the video section. */
     featuredVideoId: z
       .string()
       .regex(/^[\w-]{11}$/, "11-character YouTube video id")
@@ -329,11 +500,9 @@ export const siteSchema = z.strictObject({
   footer: z.strictObject({
     about: text,
     columns: z.array(z.strictObject({ title: text, links: z.array(linkSchema).min(1) })).max(3),
-    /** {year} and {name} are replaced at build time. */
     copyright: text,
   }),
   seo: z.strictObject({
-    /** Must contain %s, e.g. "%s | Business Name". */
     titleTemplate: text.refine((v) => v.includes("%s"), "Must contain %s"),
     defaultTitle: text,
     description: text.max(300),
@@ -342,7 +511,6 @@ export const siteSchema = z.strictObject({
       .string()
       .regex(/^@\w{1,15}$/, "e.g. @business")
       .optional(),
-    /** true = ask search engines not to index (demo / staging sites). */
     noindex: z.boolean(),
   }),
   compliance: z.strictObject({
@@ -354,7 +522,6 @@ export const siteSchema = z.strictObject({
       shipping: z.boolean(),
     }),
     legalLastUpdated: z.iso.date(),
-    /** City/state whose courts have jurisdiction, used in the terms page. */
     jurisdiction: text,
     gstin: text.optional(),
     grievanceOfficer: z
@@ -365,15 +532,17 @@ export const siteSchema = z.strictObject({
       .optional(),
   }),
   features: z.strictObject({
-    /** Lite mode: disables smooth scroll and reveal animations (for low-end/fast sites). */
     lite: z.boolean(),
     smoothScroll: z.boolean(),
     whatsappButton: z.boolean(),
     mobileCallBar: z.boolean(),
     themeToggle: z.boolean(),
+    openStatusBanner: z.boolean(),
+    cartDrawer: z.boolean(),
   }),
   theme: z.strictObject({
     defaultMode: z.enum(["light", "dark", "system"]),
+    colorPreset: z.enum(COLOR_PRESET_NAMES),
   }),
   demoBadge: z.strictObject({
     enabled: z.boolean(),
@@ -381,12 +550,9 @@ export const siteSchema = z.strictObject({
     href: z.url({ protocol: /^https$/ }),
   }),
   forms: z.strictObject({
-    /**
-     * Optional HTTPS endpoint that receives contact form JSON via POST
-     * (e.g. a form service). Empty = stub mode: nothing is sent.
-     */
     endpoint: z.union([z.literal(""), z.url({ protocol: /^https$/ })]),
   }),
+  blocks: blocksSchema,
   pages: pagesSchema,
   ui: uiSchema,
 });
@@ -397,27 +563,85 @@ export type Link = z.infer<typeof linkSchema>;
 export type ImageData = z.infer<typeof imageSchema>;
 export type SectionCopy = z.infer<typeof sectionCopySchema>;
 export type Day = z.infer<typeof daySchema>;
+export type HoursEntry = z.infer<typeof hoursSchema>;
 export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
+export type DietaryType = (typeof DIETARY_TYPES)[number];
+export type MenuTag = (typeof MENU_TAGS)[number];
 
 /* -------------------------------------------------------------------------- */
 /* data/*.json                                                                */
 /* -------------------------------------------------------------------------- */
 
-/** `sample: true` marks placeholder content that must be replaced before a site goes live. */
 const sample = z.boolean();
 
-export const serviceSchema = z.strictObject({
+export const menuCategorySchema = z.strictObject({
   slug,
-  title: text,
-  summary: text.max(200),
-  description: z.array(text).min(1),
+  name: text,
   icon: iconName,
+  description: text.optional(),
+});
+
+export const menuVariantSchema = z.strictObject({
+  label: text,
+  price: z.number().positive(),
+});
+
+export const menuItemSchema = z.strictObject({
+  slug,
+  name: text,
+  category: slug,
+  price: z.number().positive(),
+  unit: text.optional(),
+  dietary: z.enum(DIETARY_TYPES),
+  tags: z.array(z.enum(MENU_TAGS)).default([]),
+  description: text.max(300),
+  allergens: z.array(text).default([]),
+  variants: z.array(menuVariantSchema).optional(),
+  image: imageSchema,
+  featured: z.boolean().default(false),
+  available: z.boolean().default(true),
+});
+
+export const menuSchema = z.strictObject({
+  categories: z.array(menuCategorySchema).min(1),
+  items: z.array(menuItemSchema).min(1),
+});
+
+export const offerSchema = z.strictObject({
+  id: slug,
+  title: text,
+  subtitle: text,
+  code: text,
+  discountLabel: text,
+  validUntil: text,
+  minOrder: text.optional(),
+  badge: text.optional(),
   image: imageSchema.optional(),
-  features: z.array(text),
-  /** Display string, e.g. "From ₹999". Omit to hide. */
-  price: text.optional(),
-  featured: z.boolean(),
-  seo: pageSeoSchema.optional(),
+});
+
+export const locationSchema = z.strictObject({
+  slug,
+  name: text,
+  address: text,
+  locality: text,
+  city: text,
+  pincode: text,
+  phone: text.regex(/^\+?[\d\s\-()]{7,20}$/, "Digits, spaces, +, -, ( ) only"),
+  hours: z.array(hoursSchema).min(1),
+  hoursNote: text.optional(),
+  geo: z.strictObject({
+    lat: z.number().min(-90).max(90),
+    lng: z.number().min(-180).max(180),
+  }),
+  seatingCapacity: text.optional(),
+  features: z.array(text).default([]),
+  isPrimary: z.boolean().default(false),
+});
+
+export const trustBadgeSchema = z.strictObject({
+  icon: iconName,
+  title: text,
+  text: text,
 });
 
 export const teamMemberSchema = z.strictObject({
@@ -451,14 +675,21 @@ export const statSchema = z.strictObject({
   sample,
 });
 
-export const servicesSchema = z.array(serviceSchema);
+export const offersSchema = z.array(offerSchema);
+export const locationsSchema = z.array(locationSchema).min(1);
+export const trustBadgesSchema = z.array(trustBadgeSchema);
 export const teamSchema = z.array(teamMemberSchema);
 export const testimonialsSchema = z.array(testimonialSchema);
 export const faqsSchema = z.array(faqSchema);
 export const gallerySchema = z.array(galleryItemSchema);
 export const statsSchema = z.array(statSchema);
 
-export type Service = z.infer<typeof serviceSchema>;
+export type MenuCategory = z.infer<typeof menuCategorySchema>;
+export type MenuItem = z.infer<typeof menuItemSchema>;
+export type MenuData = z.infer<typeof menuSchema>;
+export type Offer = z.infer<typeof offerSchema>;
+export type Location = z.infer<typeof locationSchema>;
+export type TrustBadge = z.infer<typeof trustBadgeSchema>;
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type Faq = z.infer<typeof faqSchema>;
@@ -505,10 +736,6 @@ export type LegalPage = Legal["pages"][number];
 /* Forms                                                                      */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Error messages are codes (keys of ui.form.errors in site.json), not text,
- * so the same schema works on client and server and copy stays in JSON.
- */
 export type FormErrorCode = keyof UiStrings["form"]["errors"];
 const err = (code: FormErrorCode) => ({ error: code });
 
@@ -518,17 +745,35 @@ export const contactFormSchema = z.object({
     .string()
     .trim()
     .min(1, err("required"))
-    .regex(/^\+?[\d\s\-()]{7,20}$/, err("invalidPhone")),
-  email: z.union([z.literal(""), z.email(err("invalidEmail")).max(120, err("tooLong"))]),
-  service: z.string().max(120, err("tooLong")),
+    .regex(/^[+\d\s\-()]{7,20}$/, err("invalidPhone")),
+  email: z.union([z.literal(""), z.email(err("invalidEmail"))]),
+  service: z.string().trim().max(120),
   message: z.string().trim().min(1, err("required")).min(10, err("tooShort")).max(2000, err("tooLong")),
-  consent: z.boolean().refine((v) => v, err("consent")),
-  /** Honeypot: real users never fill this hidden field. */
+  consent: z.literal(true, err("consent")),
+  company: z.string().max(0).optional(),
+});
+
+export const reserveFormSchema = z.object({
+  date: z.string().trim().min(1, err("required")),
+  timeSlot: z.string().trim().min(1, err("required")),
+  guests: z.number().int().min(1).max(30),
+  seating: z.string().trim().min(1, err("required")),
+  occasion: z.string().trim(),
+  name: z.string().trim().min(1, err("required")).min(2, err("tooShort")).max(80, err("tooLong")),
+  phone: z
+    .string()
+    .trim()
+    .min(1, err("required"))
+    .regex(/^[+\d\s\-()]{7,20}$/, err("invalidPhone")),
+  email: z.union([z.literal(""), z.email(err("invalidEmail"))]),
+  notes: z.string().trim().max(500),
   company: z.string().max(0).optional(),
 });
 
 export type ContactFormInput = z.input<typeof contactFormSchema>;
 export type ContactFormValues = z.output<typeof contactFormSchema>;
-
-export type FormKind = "contact";
-export type SubmitFormResult = { ok: true } | { ok: false; error: "invalid" | "network" };
+export type ReserveFormInput = z.infer<typeof reserveFormSchema>;
+export type FormKind = "contact" | "reserve";
+export type SubmitFormResult =
+  | { ok: true; reference?: string }
+  | { ok: false; error: "invalid" | "network" };

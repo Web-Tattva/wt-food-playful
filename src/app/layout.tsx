@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 
+import { CartProvider } from "@/components/features/cart-context";
+import { CartDrawer } from "@/components/features/cart-drawer";
 import { CookieNotice } from "@/components/features/cookie-notice";
 import { DemoBadge } from "@/components/features/demo-badge";
 import { JsonLd } from "@/components/features/json-ld";
 import { MobileCallBar } from "@/components/features/mobile-call-bar";
+import { OpenStatusBanner } from "@/components/features/open-status-banner";
 import { WhatsAppButton } from "@/components/features/whatsapp-button";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -37,7 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={site.locale} className={fontVariables} suppressHydrationWarning>
       <head>
         <ThemeScript site={site} />
-        <style dangerouslySetInnerHTML={{ __html: tokensToCss() }} />
+        <style dangerouslySetInnerHTML={{ __html: tokensToCss(site.theme.colorPreset) }} />
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
@@ -56,11 +59,29 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
 
         <MotionProvider lite={features.lite}>
-          <Header site={site} />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer site={site} legalPages={legalPages} />
+          <CartProvider>
+            {features.openStatusBanner ? (
+              <OpenStatusBanner
+                hours={site.contact.hours}
+                copy={ui.closedBanner}
+                closeLabel={ui.close}
+              />
+            ) : null}
+            <Header site={site} />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <Footer site={site} legalPages={legalPages} />
+            {features.cartDrawer ? (
+              <CartDrawer
+                whatsappNumber={site.contact.whatsapp}
+                copy={ui.cart}
+                deliveryCopy={ui.deliveryMode}
+                currencySymbol={ui.menu.currencySymbol}
+                closeLabel={ui.close}
+              />
+            ) : null}
+          </CartProvider>
         </MotionProvider>
 
         {features.whatsappButton ? (

@@ -1,7 +1,22 @@
 [
-  { "question": "Which areas do you serve?", "answer": "We serve all of Pune and nearby areas. Message us your location and we will confirm availability." },
-  { "question": "How do I book?", "answer": "Call us, send a WhatsApp message or use the contact form. We will confirm a time slot that suits you." },
-  { "question": "How much does it cost?", "answer": "Prices depend on the service. You always get a clear quote before any work starts, with no hidden charges." },
-  { "question": "Which payment methods do you accept?", "answer": "We accept UPI, cards, bank transfer and cash." },
-  { "question": "Can I reschedule?", "answer": "Yes. Let us know at least a few hours in advance and we will find a new slot." }
+  {
+    "question": "Are your celebration cakes available 100% eggless?",
+    "answer": "Yes! Our Belgian Chocolate Truffle, Berry Sprinkle Cupcakes, and most custom celebration cakes are baked 100% eggless on dedicated trays."
+  },
+  {
+    "question": "How do WhatsApp orders work?",
+    "answer": "Add items to your bag on the Menu page, pick Delivery or Counter Pickup, enter your details, and tap 'Send Order on WhatsApp'. Your formatted order opens directly in WhatsApp — no online payment required until we confirm availability."
+  },
+  {
+    "question": "How far in advance should I order a custom birthday cake?",
+    "answer": "Standard Half Kg and 1 Kg cakes are ready for same-day pickup if ordered before 12:00 PM. For custom tiered or themed cakes, please message us 48 hours ahead."
+  },
+  {
+    "question": "Do you have a pet-friendly seating area?",
+    "answer": "Yes, our Indiranagar 12th Main garden patio welcomes well-behaved pets and even has complimentary pup-cups on weekends!"
+  },
+  {
+    "question": "Can I also order via Swiggy or Zomato?",
+    "answer": "Yes, we're live on both Swiggy and Zomato across Indiranagar, Domlur, Ulsoor, and Koramangala."
+  }
 ]

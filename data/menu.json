@@ -1,0 +1,274 @@
+{
+  "categories": [
+    {
+      "slug": "pastries",
+      "name": "Pastries & Croissants",
+      "icon": "cookie",
+      "description": "Hand-laminated with cultured Indian butter every morning."
+    },
+    {
+      "slug": "breads",
+      "name": "Artisan Sourdough",
+      "icon": "utensils",
+      "description": "36-hour naturally fermented loaves with zero improvers."
+    },
+    {
+      "slug": "cakes",
+      "name": "Celebration Cakes",
+      "icon": "cake-slice",
+      "description": "Available in 100% eggless and classic versions."
+    },
+    {
+      "slug": "cupcakes",
+      "name": "Cupcakes & Muffins",
+      "icon": "sparkles",
+      "description": "Sprinkle-topped treats and warm fruit muffins."
+    },
+    {
+      "slug": "coffee",
+      "name": "Coffee & Coolers",
+      "icon": "coffee",
+      "description": "Chikmagalur single-estate brews and house coolers."
+    }
+  ],
+  "items": [
+    {
+      "slug": "cardamom-butter-croissant",
+      "name": "Malabar Cardamom Croissant",
+      "category": "pastries",
+      "price": 195,
+      "unit": "1 piece",
+      "dietary": "eggless",
+      "tags": ["bestseller", "chefs-special"],
+      "description": "27 flaky layers laminated with cultured Nilgiri butter and dusted with freshly pounded green cardamom sugar.",
+      "allergens": ["Wheat", "Dairy"],
+      "variants": [
+        { "label": "Single Piece", "price": 195 },
+        { "label": "Box of 4", "price": 720 }
+      ],
+      "image": {
+        "src": "/images/cardamom-croissants.webp",
+        "alt": "Golden flaky Malabar cardamom croissants on a bakery tray",
+        "width": 1200,
+        "height": 800
+      },
+      "featured": true,
+      "available": true
+    },
+    {
+      "slug": "chilli-cheese-paneer-puff",
+      "name": "Guntur Chilli & Paneer Puff",
+      "category": "pastries",
+      "price": 165,
+      "unit": "1 piece",
+      "dietary": "veg",
+      "tags": ["spicy", "bestseller"],
+      "description": "Crisp puff pastry stuffed with spiced malai paneer, roasted Guntur chilli flakes, and aged cheddar.",
+      "allergens": ["Wheat", "Dairy"],
+      "variants": [
+        { "label": "Single Puff", "price": 165 },
+        { "label": "Snack Box of 4", "price": 620 }
+      ],
+      "image": {
+        "src": "/images/flaky-croissants-rack.webp",
+        "alt": "Warm golden pastries cooling on a wire rack",
+        "width": 1200,
+        "height": 800
+      },
+      "featured": true,
+      "available": true
+    },
+    {
+      "slug": "jaggery-cinnamon-morning-roll",
+      "name": "Nolen Gur Cinnamon Roll",
+      "category": "pastries",
+      "price": 210,
+      "unit": "1 roll",
+      "dietary": "eggless",
+      "tags": ["new"],
+      "description": "Pillowy brioche swirl glazed with warm cream cheese icing and toasted sesame-jaggery caramel.",
+      "allergens": ["Wheat", "Dairy", "Sesame"],
+      "image": {
+        "src": "/images/cinnamon-roll-latte.webp",
+        "alt": "Glazed cinnamon roll on a ceramic plate beside a latte",
+        "width": 1200,
+        "height": 800
+      },
+      "featured": true,
+      "available": true
+    },
+    {
+      "slug": "berry-jam-croissant-plate",
+      "name": "Strawberry Jam Butter Croissant",
+      "category": "pastries",
+      "price": 225,
+      "unit": "1 plate",
+      "dietary": "veg",
+      "tags": ["new"],
+      "description": "Served warm with Mahabaleshwar strawberry compote and whipped salted butter.",
+      "allergens": ["Wheat", "Dairy"],
+      "image": {
+        "src": "/images/butter-croissant-jam.webp",
+        "alt": "Butter croissant on a wooden board with berry jam and coffee",
+        "width": 1200,
+        "height": 801
+      },
+      "featured": false,
+      "available": true
+    },
+    {
+      "slug": "country-sourdough-boule",
+      "name": "36-Hour Country Sourdough",
+      "category": "breads",
+      "price": 280,
+      "unit": "650g loaf",
+      "dietary": "eggless",
+      "tags": ["bestseller", "sugar-free"],
+      "description": "Stone-milled Khapli wheat and organic unbleached flour fermented slowly for a blistered crust and tangy, open crumb.",
+      "allergens": ["Wheat"],
+      "variants": [
+        { "label": "Whole Loaf (650g)", "price": 280 },
+        { "label": "Pre-sliced Loaf", "price": 295 }
+      ],
+      "image": {
+        "src": "/images/sourdough-loaf.webp",
+        "alt": "Freshly baked country sourdough loaf on a wooden cutting board",
+        "width": 1200,
+        "height": 1600
+      },
+      "featured": true,
+      "available": true
+    },
+    {
+      "slug": "belgian-truffle-cake",
+      "name": "Eggless Belgian Chocolate Truffle",
+      "category": "cakes",
+      "price": 290,
+      "unit": "Slice / Whole",
+      "dietary": "eggless",
+      "tags": ["bestseller", "chefs-special"],
+      "description": "Moist dark cocoa sponge layered with silky 54% Belgian ganache — rich, balanced, and 100% eggless.",
+      "allergens": ["Wheat", "Dairy", "Soy"],
+      "variants": [
+        { "label": "Pastry Slice", "price": 290 },
+        { "label": "Half Kg Cake", "price": 890 },
+        { "label": "1 Kg Celebration Cake", "price": 1650 }
+      ],
+      "image": {
+        "src": "/images/chocolate-pastry-cake.webp",
+        "alt": "Rich layered Belgian chocolate truffle pastry",
+        "width": 1200,
+        "height": 675
+      },
+      "featured": true,
+      "available": true
+    },
+    {
+      "slug": "filter-coffee-tiramisu-slice",
+      "name": "Mysore Filter-Coffee Tiramisu",
+      "category": "cakes",
+      "price": 310,
+      "unit": "1 jar / slice",
+      "dietary": "non-veg",
+      "tags": ["chefs-special"],
+      "description": "Sponge soaked in fresh Chikmagalur decoction, layered with whipped mascarpone and dusted with cacao.",
+      "allergens": ["Wheat", "Dairy", "Egg"],
+      "variants": [
+        { "label": "Single Tub", "price": 310 },
+        { "label": "Party Box of 4", "price": 1150 }
+      ],
+      "image": {
+        "src": "/images/coffee-and-cake.webp",
+        "alt": "Slice of coffee cake paired with freshly brewed coffee",
+        "width": 1200,
+        "height": 800
+      },
+      "featured": false,
+      "available": true
+    },
+    {
+      "slug": "berry-sprinkle-cupcakes",
+      "name": "Raspberry Swirl Sprinkle Cupcake",
+      "category": "cupcakes",
+      "price": 150,
+      "unit": "1 cupcake",
+      "dietary": "eggless",
+      "tags": ["bestseller", "new"],
+      "description": "Vanilla bean sponge topped with tart raspberry buttercream and rainbow confetti sprinkles.",
+      "allergens": ["Wheat", "Dairy"],
+      "variants": [
+        { "label": "Single Cupcake", "price": 150 },
+        { "label": "Party Box of 6", "price": 840 }
+      ],
+      "image": {
+        "src": "/images/sprinkle-cupcakes.webp",
+        "alt": "Pink frosted cupcakes topped with colourful sprinkles",
+        "width": 1200,
+        "height": 800
+      },
+      "featured": true,
+      "available": true
+    },
+    {
+      "slug": "assorted-party-cupcakes",
+      "name": "Assorted Celebration Cupcakes (Box of 6)",
+      "category": "cupcakes",
+      "price": 860,
+      "unit": "Box of 6",
+      "dietary": "eggless",
+      "tags": ["chefs-special"],
+      "description": "Two Belgian chocolate, two salted caramel, and two strawberry buttercream cupcakes baked for sharing.",
+      "allergens": ["Wheat", "Dairy"],
+      "image": {
+        "src": "/images/assorted-cupcakes.webp",
+        "alt": "Assorted colourful frosted cupcakes in a bakery display",
+        "width": 1200,
+        "height": 800
+      },
+      "featured": false,
+      "available": true
+    },
+    {
+      "slug": "blueberry-chocochip-muffin",
+      "name": "Wild Blueberry & Chocochip Muffin",
+      "category": "cupcakes",
+      "price": 160,
+      "unit": "1 muffin",
+      "dietary": "veg",
+      "tags": ["sugar-free"],
+      "description": "Lightly sweetened whole-wheat muffin studded with juicy blueberries and dark chocolate chunks.",
+      "allergens": ["Wheat", "Dairy"],
+      "image": {
+        "src": "/images/blueberry-muffins.webp",
+        "alt": "Blueberry and chocolate chip muffins on a wooden board",
+        "width": 1200,
+        "height": 797
+      },
+      "featured": false,
+      "available": true
+    },
+    {
+      "slug": "jaggery-latte",
+      "name": "Spiced Jaggery Oat Latte",
+      "category": "coffee",
+      "price": 220,
+      "unit": "250 ml",
+      "dietary": "eggless",
+      "tags": ["bestseller"],
+      "description": "Double-shot Chikmagalur arabica steamed with creamy oat milk and a hint of organic palm jaggery.",
+      "allergens": ["Oats"],
+      "variants": [
+        { "label": "Hot (250 ml)", "price": 220 },
+        { "label": "Iced (320 ml)", "price": 240 }
+      ],
+      "image": {
+        "src": "/images/story-coffee-roll.webp",
+        "alt": "Steaming ceramic cup of latte beside a cinnamon roll",
+        "width": 1200,
+        "height": 801
+      },
+      "featured": false,
+      "available": true
+    }
+  ]
+}

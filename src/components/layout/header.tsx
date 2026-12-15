@@ -1,3 +1,4 @@
+import { CartHeaderButton } from "@/components/features/cart-header-button";
 import { Button, Container, SmartLink } from "@/components/primitives";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import type { Site } from "@/lib/schema";
@@ -18,9 +19,10 @@ export function Header({ site }: { site: Site }) {
           <NavLinks links={nav.main} className="flex items-center gap-1" externalLabel={ui.externalLinkSuffix} />
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          {site.features.cartDrawer ? <CartHeaderButton label={ui.cart.buttonLabel} /> : null}
           {site.features.themeToggle ? <ThemeToggle label={ui.toggleTheme} /> : null}
-          <Button asChild className="ml-2 hidden h-10 lg:inline-flex">
+          <Button asChild className="hidden h-10 rounded-full px-5 lg:inline-flex">
             <SmartLink href={nav.cta.href} externalLabel={ui.externalLinkSuffix}>
               {nav.cta.label}
             </SmartLink>

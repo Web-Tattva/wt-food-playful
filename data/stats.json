@@ -1,6 +1,6 @@
 [
-  { "value": "10+", "label": "Years of experience", "sample": true },
-  { "value": "2,500+", "label": "Happy customers", "sample": true },
-  { "value": "4.8/5", "label": "Average rating", "sample": true },
-  { "value": "7 days", "label": "Booking window", "sample": true }
+  { "value": "1,200+", "label": "Fresh pastries baked weekly", "sample": true },
+  { "value": "36 hrs", "label": "Cold sourdough fermentation", "sample": true },
+  { "value": "80%", "label": "Menu available eggless", "sample": true },
+  { "value": "4.9★", "label": "Local Bengaluru rating", "sample": true }
 ]
