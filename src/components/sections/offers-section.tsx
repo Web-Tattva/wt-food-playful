@@ -80,7 +80,7 @@ export function OffersSection({
                   <button
                     type="button"
                     onClick={() => copyCode(offer)}
-                    className="inline-flex items-center gap-1 rounded-full bg-card px-3 py-1 text-xs font-bold shadow-sm hover:bg-accent"
+                    className="inline-flex items-center gap-1 rounded-full bg-card px-3 py-1 text-xs font-bold shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95"
                   >
                     <Icon name={copiedId === offer.id ? "check" : "copy"} className="size-3.5" />
                     {copiedId === offer.id ? ui.copiedCode : ui.copyCode}
